@@ -1,0 +1,27 @@
+# Follow new SCP Commander releases: read latest.json from the update server
+# and, when the version changed, update the cask's version and checksum.
+name: Update cask
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update to the latest release
+        run: |
+          set -euo pipefail
+          V=$(curl -fsSL https://scpcommanderrepo.blob.core.windows.net/updates/latest.json | jq -r .version)
+          CUR=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/scp-commander.rb)
+          echo "latest $V, cask $CUR"
+          [ "$V" = "$CUR" ] && exit 0
+          SHA=$(curl -fsSL "https://scpcommanderrepo.blob.core.windows.net/updates/$V/scp-commander-$V-macos-universal.dmg" | sha256sum | cut -d' ' -f1)
+          sed -i "s/^  version \".*\"/  version \"$V\"/; s/^  sha256 \".*\"/  sha256 \"$SHA\"/" Casks/scp-commander.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "scp-commander $V"
+          git push
