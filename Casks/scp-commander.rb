@@ -15,7 +15,6 @@ cask "scp-commander" do
   end
 
   auto_updates true
-  depends_on macos: :catalina
 
   app "SCP Commander.app"
   binary "#{appdir}/SCP Commander.app/Contents/MacOS/scp-tauri", target: "scp-commander"
