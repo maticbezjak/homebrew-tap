@@ -1,6 +1,6 @@
 cask "scp-commander" do
-  version "0.7.0"
-  sha256 "ccea95b7517dc682c99e63870066a551c436fc658cf87587cceaf212ca8d2382"
+  version "1.0.0"
+  sha256 "9b6568921804781cca371d3e2ac2cbdaa227d0e1b7e3fbadb58b5b4139daa498"
 
   url "https://scpcommanderrepo.blob.core.windows.net/updates/#{version}/scp-commander-#{version}-macos-universal.dmg"
   name "SCP Commander"
